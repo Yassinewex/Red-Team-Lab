@@ -126,6 +126,7 @@ One attack, six projects. Red team breaks in; blue team catches it.
 
 | Project | Side | Its part |
 |---|---|---|
+| 🚀 [**BreachGate**](https://github.com/Yassinewex/BreachGate) | 🔵 | Attacks the running app before launch and proves it survives — ship / don't-ship (DAST) |
 | 🎣 [**Phishing-Analyzer**](https://github.com/Yassinewex/Phishing-Analyzer) | 🔵 | Reads the email that starts the attack and names the bad site |
 | 🎯 **Red-Team-Lab** | 🔴 | Runs the attack across the lab, and measures what gets caught |
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | 🔵 | The Windows rules this lab is measured against |
