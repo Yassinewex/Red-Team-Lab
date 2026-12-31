@@ -1,0 +1,171 @@
+{
+  "score": "13 of 19",
+  "detected": 13,
+  "blind": 6,
+  "total": 19,
+  "steps": [
+    {
+      "scenario": "Initial foothold",
+      "step": "The employee opens the attachment",
+      "technique": "T1566.001",
+      "detected": true,
+      "rules": [
+        "document_or_script_starts_shell"
+      ]
+    },
+    {
+      "scenario": "Initial foothold",
+      "step": "The macro runs the beacon",
+      "technique": "T1204.002",
+      "detected": true,
+      "rules": [
+        "document_or_script_starts_shell"
+      ]
+    },
+    {
+      "scenario": "Initial foothold",
+      "step": "PowerShell with a hidden, encoded command",
+      "technique": "T1059.001",
+      "detected": true,
+      "rules": [
+        "encoded_powershell",
+        "powershell_download"
+      ]
+    },
+    {
+      "scenario": "Looking around the domain",
+      "step": "List the domain accounts",
+      "technique": "T1087.002",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "scenario": "Looking around the domain",
+      "step": "Find who can reach what",
+      "technique": "T1018",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "scenario": "Looking around the domain",
+      "step": "Read the group memberships",
+      "technique": "T1069.002",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "scenario": "Getting more passwords",
+      "step": "One password against every account",
+      "technique": "T1110.003",
+      "detected": true,
+      "rules": [
+        "password_spray"
+      ]
+    },
+    {
+      "scenario": "Getting more passwords",
+      "step": "Roast the accounts with no pre-auth",
+      "technique": "T1558.004",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "scenario": "Getting more passwords",
+      "step": "Roast the service accounts",
+      "technique": "T1558.003",
+      "detected": true,
+      "rules": [
+        "kerberoasting"
+      ]
+    },
+    {
+      "scenario": "Moving across the network",
+      "step": "Read the passwords out of memory",
+      "technique": "T1003.001",
+      "detected": true,
+      "rules": [
+        "lsass_handle",
+        "lsass_memory_access"
+      ]
+    },
+    {
+      "scenario": "Moving across the network",
+      "step": "Re-use a hash without the password",
+      "technique": "T1550.002",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "scenario": "Moving across the network",
+      "step": "Run a command on the server remotely",
+      "technique": "T1021.006",
+      "detected": true,
+      "rules": [
+        "remote_powershell"
+      ]
+    },
+    {
+      "scenario": "Moving across the network",
+      "step": "Or run it through WMI",
+      "technique": "T1047",
+      "detected": true,
+      "rules": [
+        "remote_wmi_command"
+      ]
+    },
+    {
+      "scenario": "Taking the whole domain",
+      "step": "Pull every password hash from the domain controller",
+      "technique": "T1003.006",
+      "detected": true,
+      "rules": [
+        "dcsync"
+      ]
+    },
+    {
+      "scenario": "Taking the whole domain",
+      "step": "Forge a ticket that never expires",
+      "technique": "T1558.001",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "scenario": "Taking the whole domain",
+      "step": "Add a quiet account to the admins",
+      "technique": "T1098.007",
+      "detected": true,
+      "rules": [
+        "added_to_administrators"
+      ]
+    },
+    {
+      "scenario": "Staying in, and cleaning up",
+      "step": "A scheduled task that calls home",
+      "technique": "T1053.005",
+      "detected": true,
+      "rules": [
+        "scheduled_task_changed",
+        "scheduled_task_script"
+      ]
+    },
+    {
+      "scenario": "Staying in, and cleaning up",
+      "step": "A registry key that runs at logon",
+      "technique": "T1547.001",
+      "detected": true,
+      "rules": [
+        "run_key"
+      ]
+    },
+    {
+      "scenario": "Staying in, and cleaning up",
+      "step": "Wipe the security log",
+      "technique": "T1070.001",
+      "detected": true,
+      "rules": [
+        "event_log_cleared",
+        "other_log_cleared"
+      ]
+    }
+  ]
+}

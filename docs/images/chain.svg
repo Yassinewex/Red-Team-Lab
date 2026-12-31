@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 430" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" role="img" aria-label="An attacker crosses six phases on a lab Active Directory, from foothold to taking the whole domain. Each phase shows how many of its steps my own detection rules catch: Foothold 3 of 3, Recon 0 of 3, Credentials 2 of 3, Lateral move 3 of 4, Domain takeover 2 of 3, Persist &amp; clean 3 of 3.">
+<style>
+.bg{fill:#0b0f14}.band{fill:#101722}.b{fill:#111b29;stroke:#24344a;stroke-width:1.4}
+.t{fill:#e6edf5;font-size:16px;font-weight:600}.s{fill:#8aa0b6;font-size:12px}
+.h{fill:#f0f5fa;font-size:22px;font-weight:700}.sub{fill:#8aa0b6;font-size:13px}
+.pill{font-size:13px;font-weight:700}.lab{fill:#7fa8d0;font-size:13px;font-weight:600}
+.flow{stroke:#f2893b;stroke-width:2.4;fill:none}
+.dash{stroke:#ffb36a;stroke-width:2.4;fill:none;stroke-dasharray:6 10;stroke-linecap:round}
+@keyframes run{to{stroke-dashoffset:-160}}.dash{animation:run 3.2s linear infinite}
+.blue{stroke:#4f7fb0;stroke-width:1.6;fill:none;stroke-dasharray:4 6}
+</style>
+<rect class="bg" width="1300" height="430" rx="16"/>
+<text class="h" x="48" y="52">Red-Team-Lab &#183; the attack chain</text>
+<text class="sub" x="48" y="76">One attacker path on a lab Active Directory. Each phase: how many steps my own rules catch.</text>
+<path class="flow" d="M30 198.0 H1170"/><path class="dash" d="M30 198.0 H1170"/>
+<circle cx="30" cy="198.0" r="5" fill="#f2893b"/>
+<rect x="1170" y="166" width="98" height="64" rx="12" fill="#2a1420" stroke="#ff8da1" stroke-width="1.6"/>
+<text class="t" x="1219" y="194.0" text-anchor="middle" fill="#ff8da1" font-size="15">Domain</text>
+<text class="t" x="1219" y="214.0" text-anchor="middle" fill="#ff8da1" font-size="15">Admin</text>
+<rect class="b" x="48" y="150" width="168" height="96" rx="12"/>
+<text class="t" x="64" y="182">Foothold</text>
+<text class="s" x="64" y="202">initial access</text>
+<rect x="64" y="214" width="52" height="22" rx="11" fill="#2ea36b"/>
+<text class="pill" x="90" y="230" text-anchor="middle" fill="#0b0f14">3/3</text>
+<text class="s" x="124" y="230">caught</text>
+<rect class="b" x="235" y="150" width="168" height="96" rx="12"/>
+<text class="t" x="251" y="182">Recon</text>
+<text class="s" x="251" y="202">discovery</text>
+<rect x="251" y="214" width="52" height="22" rx="11" fill="#c0392b"/>
+<text class="pill" x="277" y="230" text-anchor="middle" fill="#0b0f14">0/3</text>
+<text class="s" x="311" y="230">caught</text>
+<rect class="b" x="422" y="150" width="168" height="96" rx="12"/>
+<text class="t" x="438" y="182">Credentials</text>
+<text class="s" x="438" y="202">cred. access</text>
+<rect x="438" y="214" width="52" height="22" rx="11" fill="#c98a2b"/>
+<text class="pill" x="464" y="230" text-anchor="middle" fill="#0b0f14">2/3</text>
+<text class="s" x="498" y="230">caught</text>
+<rect class="b" x="609" y="150" width="168" height="96" rx="12"/>
+<text class="t" x="625" y="182">Lateral move</text>
+<text class="s" x="625" y="202">lateral</text>
+<rect x="625" y="214" width="52" height="22" rx="11" fill="#c98a2b"/>
+<text class="pill" x="651" y="230" text-anchor="middle" fill="#0b0f14">3/4</text>
+<text class="s" x="685" y="230">caught</text>
+<rect class="b" x="796" y="150" width="168" height="96" rx="12"/>
+<text class="t" x="812" y="182">Domain takeover</text>
+<text class="s" x="812" y="202">dominance</text>
+<rect x="812" y="214" width="52" height="22" rx="11" fill="#c98a2b"/>
+<text class="pill" x="838" y="230" text-anchor="middle" fill="#0b0f14">2/3</text>
+<text class="s" x="872" y="230">caught</text>
+<rect class="b" x="983" y="150" width="168" height="96" rx="12"/>
+<text class="t" x="999" y="182">Persist &amp; clean</text>
+<text class="s" x="999" y="202">persistence</text>
+<rect x="999" y="214" width="52" height="22" rx="11" fill="#2ea36b"/>
+<text class="pill" x="1025" y="230" text-anchor="middle" fill="#0b0f14">3/3</text>
+<text class="s" x="1059" y="230">caught</text>
+<rect class="band" x="48" y="300" width="1204" height="70" rx="12"/>
+<text class="lab" x="72" y="328">Blue team checks every step</text>
+<text class="s" x="72" y="350">Detection-Lab &#183; Cloud-SOC (Microsoft Sentinel) &#8594; alerts to the SOC. Green = caught, red = blind spot to close.</text>
+<path class="blue" d="M132.0 246 V300"/>
+<path class="blue" d="M319.0 246 V300"/>
+<path class="blue" d="M506.0 246 V300"/>
+<path class="blue" d="M693.0 246 V300"/>
+<path class="blue" d="M880.0 246 V300"/>
+<path class="blue" d="M1067.0 246 V300"/>
+</svg>
