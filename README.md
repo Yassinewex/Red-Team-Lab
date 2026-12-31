@@ -131,6 +131,7 @@ One attack, six projects. Red team breaks in; blue team catches it.
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | 🔵 | The Windows rules this lab is measured against |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | 🔵 | Runs those rules in Microsoft Sentinel, plus the cloud |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | 🔵 | Where the alerts land, for triage and investigation |
+| 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | 🔵 | Hardens the cloud before the attack (CSPM) |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | 🎯 | The domain to attack and defend |
 
 The coverage number is read straight from Detection-Lab's rules, so the red side and the blue side always agree.
