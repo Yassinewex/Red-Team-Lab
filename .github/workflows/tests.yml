@@ -28,7 +28,7 @@ jobs:
       - name: The generated files must be up to date
         run: python -m redteam build && git diff --exit-code docs/ATTACK_CHAIN.md coverage.json
       - run: python -m redteam report --out report.html
-      - run: python -m pytest -q
+      - run: python -m pytest tests -q
       - uses: actions/upload-artifact@v4
         with:
           name: report
