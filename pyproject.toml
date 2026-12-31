@@ -1,0 +1,13 @@
+[project]
+name = "redteam-lab"
+version = "1.0.0"
+description = "Attack a lab Active Directory on purpose, then measure what my own detection rules catch."
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

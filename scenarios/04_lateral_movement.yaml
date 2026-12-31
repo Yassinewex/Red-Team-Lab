@@ -1,0 +1,46 @@
+name: Moving across the network
+goal: Use the stolen credentials to jump from the first machine to a server, and gather more on the way.
+steps:
+  - name: Read the passwords out of memory
+    technique: T1003.001
+    story: >
+      On a machine where the attacker is now admin, they read LSASS, the process that holds the
+      signed-in users' secrets, to collect hashes and tickets.
+    lab:
+      - "A credential tool opens lsass.exe and dumps it (run only on a lab machine you own)."
+    leaves:
+      - "Sysmon 10: a handle to lsass.exe with read access from an unusual program"
+    fix: Credential Guard. Protected Process Light on LSASS. Alert on LSASS reads outside known tools.
+
+  - name: Re-use a hash without the password
+    technique: T1550.002
+    story: >
+      With an account's NTLM hash, the attacker signs in to another machine without ever knowing
+      the password. (Pass the Hash.)
+    lab:
+      - "A tool opens an SMB session to SRV-FILE using the hash instead of the password."
+    leaves:
+      - "Security 4624 logon type 9, or an NTLM logon from a workstation to a server"
+    fix: >
+      A blind spot here. Windows Firewall between workstations, LAPS for local admin passwords,
+      and a rule on NTLM where Kerberos is expected would catch it.
+
+  - name: Run a command on the server remotely
+    technique: T1021.006
+    story: >
+      The attacker runs commands on the server over WinRM, which looks like normal remote admin.
+    lab:
+      - "Invoke-Command -ComputerName SRV-FILE -ScriptBlock { whoami; hostname }"
+    leaves:
+      - "Security 4624 logon type 3 to WinRM, and wsmprovhost.exe starting child processes"
+    fix: Limit who may use WinRM. Just Enough Administration. Alert on wsmprovhost.exe spawning shells.
+
+  - name: Or run it through WMI
+    technique: T1047
+    story: >
+      As a second path, the attacker starts a process on the server through WMI.
+    lab:
+      - "wmic /node:SRV-FILE process call create 'cmd.exe /c whoami'"
+    leaves:
+      - "Sysmon 1: WmiPrvSE.exe is the parent of the new process on the server"
+    fix: Alert on WmiPrvSE.exe spawning cmd or powershell. Restrict remote WMI by firewall.

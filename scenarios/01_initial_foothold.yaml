@@ -1,0 +1,36 @@
+name: Initial foothold
+goal: Get the first command running on an employee's computer, starting from the phishing email.
+steps:
+  - name: The employee opens the attachment
+    technique: T1566.001
+    story: >
+      The attack starts with the email that Phishing-Analyzer flagged. An employee opens the
+      attachment, a document with a macro, on their own workstation inside the lab.
+    lab:
+      - "Deliver a test document (invoice.docm) whose macro launches a harmless lab beacon, to the lab mailbox only."
+    leaves:
+      - "Sysmon 1: WINWORD.EXE is the parent of cmd.exe or powershell.exe"
+    fix: Block macros from the internet by Group Policy. Open attachments in Protected View.
+
+  - name: The macro runs the beacon
+    technique: T1204.002
+    story: >
+      The user clicks "Enable content". The macro runs. From here the attacker has a foot on the machine.
+    lab:
+      - "The macro writes the lab beacon to %TEMP% and starts it."
+    leaves:
+      - "Sysmon 1: an Office program starts a child process from a user-writable folder"
+      - "Sysmon 11: a file is written to %TEMP% just before"
+    fix: Attack Surface Reduction rule "Block Office from creating child processes". AppLocker on %TEMP%.
+
+  - name: PowerShell with a hidden, encoded command
+    technique: T1059.001
+    story: >
+      The beacon calls back with PowerShell, started hidden and with a Base64 command so the
+      real text does not show in a quick look.
+    lab:
+      - "powershell -nop -w hidden -enc <base64 of the lab beacon's check-in>"
+    leaves:
+      - "Sysmon 1 / Security 4688: powershell.exe with -enc and -w hidden"
+      - "PowerShell 4104: the decoded script block"
+    fix: Turn on Script Block Logging. Constrained Language Mode. Alert on -enc with -w hidden.

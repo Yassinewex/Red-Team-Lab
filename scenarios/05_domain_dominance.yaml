@@ -1,0 +1,39 @@
+name: Taking the whole domain
+goal: Reach every account in the domain, and show why this is the step that must never be missed.
+steps:
+  - name: Pull every password hash from the domain controller
+    technique: T1003.006
+    story: >
+      With the right rights, the attacker asks a domain controller to replicate the directory and
+      hands over every account's hash, including krbtgt. (DCSync.) This is game over.
+    lab:
+      - "A replication tool asks DC01 for the secrets of the domain (run only in your lab)."
+    leaves:
+      - "Security 4662 with the replication right (DS-Replication-Get-Changes) from a non-DC account"
+    fix: >
+      Only domain controllers should ever replicate. Alert on 4662 replication rights from anything
+      else, at once. Rotate krbtgt twice if you suspect it happened.
+
+  - name: Forge a ticket that never expires
+    technique: T1558.001
+    story: >
+      With the krbtgt hash, the attacker forges a Kerberos ticket for any user, valid for years.
+      (Golden Ticket.) They can come back as a Domain Admin whenever they like.
+    lab:
+      - "A ticket tool builds a TGT from the krbtgt hash for a made-up admin (lab only)."
+    leaves:
+      - "A TGT with an odd lifetime, or a ticket for a user that does not exist. Very hard to see."
+    fix: >
+      A blind spot. Rotate the krbtgt password twice. Short ticket lifetimes. An identity tool that
+      checks tickets against the directory is the real answer.
+
+  - name: Add a quiet account to the admins
+    technique: T1098.007
+    story: >
+      To keep access without the forged ticket, the attacker drops an ordinary-looking account into
+      a privileged group.
+    lab:
+      - "Add-ADGroupMember 'Domain Admins' -Members svc-backup2"
+    leaves:
+      - "Security 4728 / 4732: a member added to a privileged group"
+    fix: Alert on every change to Domain Admins. Review privileged groups weekly against a known list.

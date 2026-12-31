@@ -1,0 +1,36 @@
+name: Looking around the domain
+goal: Learn the users, the groups and the paths to an administrator, as quietly as possible.
+steps:
+  - name: List the domain accounts
+    technique: T1087.002
+    story: >
+      With one normal account, the attacker reads the whole directory over LDAP: every user,
+      when they last changed their password, who never needs to pre-authenticate.
+    lab:
+      - "Get-ADUser -Filter * -Properties lastLogon,servicePrincipalName    # or ldapsearch from Linux"
+    leaves:
+      - "Only an LDAP query, which looks like normal Windows traffic. Almost nothing stands out."
+    fix: This is hard to see on logs alone. Watch for one host reading far more of the directory than usual.
+
+  - name: Find who can reach what
+    technique: T1018
+    story: >
+      The attacker maps the computers and the sessions, to find a short path from this account
+      to a Domain Admin.
+    lab:
+      - "SharpHound.exe -c All    # collects users, groups, sessions and ACLs for BloodHound"
+    leaves:
+      - "A burst of connections to many hosts, and a large LDAP read. No single event is an alert."
+    fix: >
+      A real blind spot. Add an identity tool (Microsoft Defender for Identity) that reads the
+      domain controller traffic, or honey accounts that should never be queried.
+
+  - name: Read the group memberships
+    technique: T1069.002
+    story: >
+      The attacker lists the privileged groups to see which accounts are worth stealing.
+    lab:
+      - "Get-ADGroupMember 'Domain Admins'; Get-ADGroupMember 'Server Operators'"
+    leaves:
+      - "LDAP reads again. Quiet."
+    fix: Keep privileged groups small. Tier your admins so a workstation account can never reach them.

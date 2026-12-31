@@ -1,0 +1,33 @@
+name: Staying in, and cleaning up
+goal: Keep a way back in after the first access is gone, and try to hide the tracks.
+steps:
+  - name: A scheduled task that calls home
+    technique: T1053.005
+    story: >
+      The attacker leaves a scheduled task that runs the beacon every morning, so even a password
+      reset does not lock them out.
+    lab:
+      - "schtasks /create /tn Updater /tr 'powershell -nop -w hidden -enc ...' /sc daily /st 08:00"
+    leaves:
+      - "Security 4698: a scheduled task is created, with a PowerShell action"
+    fix: Alert on new scheduled tasks that run scripts. Review tasks on servers against a known list.
+
+  - name: A registry key that runs at logon
+    technique: T1547.001
+    story: >
+      As a second way back, the attacker adds a Run key so the beacon starts at every logon.
+    lab:
+      - "reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Updater /d '...'"
+    leaves:
+      - "Sysmon 13: a value is written under a Run key"
+    fix: Alert on Run-key writes that point to scripts or user-writable folders.
+
+  - name: Wipe the security log
+    technique: T1070.001
+    story: >
+      On the way out, the attacker clears the Windows Security log to slow down the investigation.
+    lab:
+      - "wevtutil cl Security    # clears the Security event log"
+    leaves:
+      - "Security 1102: the audit log was cleared"
+    fix: Ship logs off the host in real time, so clearing the local copy changes nothing. Alert on 1102.

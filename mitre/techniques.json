@@ -1,0 +1,23 @@
+{
+  "_note": "A small, curated slice of MITRE ATT&CK, only the techniques this lab uses. Checked offline so the lab needs no network. Source: https://attack.mitre.org",
+  "T1566.001": {"name": "Spearphishing Attachment", "tactic": "initial-access"},
+  "T1204.002": {"name": "Malicious File", "tactic": "execution"},
+  "T1059.001": {"name": "PowerShell", "tactic": "execution"},
+  "T1087.002": {"name": "Account Discovery: Domain Account", "tactic": "discovery"},
+  "T1018": {"name": "Remote System Discovery", "tactic": "discovery"},
+  "T1482": {"name": "Domain Trust Discovery", "tactic": "discovery"},
+  "T1069.002": {"name": "Permission Groups Discovery: Domain Groups", "tactic": "discovery"},
+  "T1110.003": {"name": "Password Spraying", "tactic": "credential-access"},
+  "T1558.004": {"name": "AS-REP Roasting", "tactic": "credential-access"},
+  "T1558.003": {"name": "Kerberoasting", "tactic": "credential-access"},
+  "T1003.001": {"name": "LSASS Memory", "tactic": "credential-access"},
+  "T1550.002": {"name": "Pass the Hash", "tactic": "lateral-movement"},
+  "T1021.006": {"name": "Windows Remote Management", "tactic": "lateral-movement"},
+  "T1047": {"name": "Windows Management Instrumentation", "tactic": "execution"},
+  "T1003.006": {"name": "DCSync", "tactic": "credential-access"},
+  "T1558.001": {"name": "Golden Ticket", "tactic": "persistence"},
+  "T1098.007": {"name": "Account Manipulation: Privileged Account", "tactic": "persistence"},
+  "T1053.005": {"name": "Scheduled Task", "tactic": "persistence"},
+  "T1547.001": {"name": "Registry Run Keys / Startup Folder", "tactic": "persistence"},
+  "T1070.001": {"name": "Clear Windows Event Logs", "tactic": "defense-evasion"}
+}
