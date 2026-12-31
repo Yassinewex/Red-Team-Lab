@@ -1,0 +1,35 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Scenarios, coverage and docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      # The honest coverage number is measured against the real blue-team rules, pinned.
+      - name: Get the detection rules
+        run: git clone --depth 1 https://github.com/Yassinewex/Detection-Lab Detection-Lab && git -C Detection-Lab fetch --depth 1 origin 6ad5fa4ea5d10cd6285ca85aeb47f5cfd5cd9f53 && git -C Detection-Lab checkout 6ad5fa4ea5d10cd6285ca85aeb47f5cfd5cd9f53
+      - run: ruff check .
+      - run: python -m redteam check
+      - run: python -m redteam coverage
+      - name: The generated files must be up to date
+        run: python -m redteam build && git diff --exit-code docs/ATTACK_CHAIN.md coverage.json
+      - run: python -m redteam report --out report.html
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.html
